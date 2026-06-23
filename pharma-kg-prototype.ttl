@@ -1,0 +1,163 @@
+@prefix : <https://example.org/pharma-kg-prototype#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix idmp-mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/> .
+@prefix cmns-org: <https://www.omg.org/spec/Commons/Organizations/> .
+
+
+# Aligned to IDMP-O v1.4.0
+:Product a rdfs:Class ;
+    rdfs:subClassOf idmp-mprd:PharmaceuticalProduct .
+
+:StageGate a rdfs:Class ;
+    rdfs:comment "Intended future alignment: Pistoia Alliance CMC Process Ontology's Stage concept (P-S-O-A model), currently available only to Pistoia Alliance funding members."@en .
+# Intended future alignment: Pistoia Alliance CMC-P-O's Stage concept (PSOA model)
+
+:requiredAtStage a rdf:Property ; rdfs:domain prov:Entity ; rdfs:range :StageGate .
+:currentStage a rdf:Property ; rdfs:domain :Product ; rdfs:range :StageGate .
+
+:CompoundDPX4419 a :Product ;
+    rdfs:label "Compound DPX-4419"@en ;
+    :currentStage :SG1 .
+
+:CompoundMLR2289 a :Product ;
+    rdfs:label "Compound MLR-2289"@en ;
+    :currentStage :SG3 .
+
+:SG1 a :StageGate ; rdfs:label "Stage 1:Ph 1 Strategy"@en .
+:SG2 a :StageGate ; rdfs:label "Stage 2:Ph 1/2 Mfg Readiness & Prelim 2b-3 Sourcing Assessment"@en .
+:SG3 a :StageGate ; rdfs:label "Stage 3:FIH Review & Ph 2a Strategy"@en .
+:SG4 a :StageGate ; rdfs:label "Stage 4:API Synth Lock & DP Concept Lock for Ph 2b"@en .
+:SG5 a :StageGate ; rdfs:label "Stage 5:Entry into Full Dev"@en .
+:SG6 a :StageGate ; rdfs:label "Stage 6:Ph 3 Mfg Readiness "@en .
+:SG7 a :StageGate ; rdfs:label "Stage 7:Entry into Ph 3"@en .
+:SG8 a :StageGate ; rdfs:label "Stage 8:Reg batch Mfg Readiness"@en .
+:SG9 a :StageGate ; rdfs:label "Stage 9:PV Mfg Readiness"@en .
+:SG10 a :StageGate ; rdfs:label "Stage 10: Ready to File"@en .
+:SG11 a :StageGate ; rdfs:label "Stage 11:Ready to Launch"@en .
+:SG12 a :StageGate ; rdfs:label "Stage 12:Transfer of Ownership"@en .
+
+:APIDev a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "API Development Function"@en .
+:APIAnal a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "API Analytics Function"@en .
+:DPDev a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "DP Development Function"@en .
+:DPAnal a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "DP Analytics Function"@en .
+:PMO a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Project Management Office Function"@en .
+:PFM a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Portfolio Management Function"@en .
+:PQM a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Product Quality Management Function"@en .
+:SC a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Supply Chain Function"@en .
+:CPD a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Combination Products/Devices Function"@en .
+:CMCRA a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "CMC Regulatory Affairs Function"@en .
+:Clin a org:OrganizationalUnit , cmns-org:OrganizationalSubUnit ; rdfs:label "Clinical Studies Function"@en .
+
+:CID a prov:Entity ; 
+    rdfs:label "Compound Information Document"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :Clin .
+
+:API_StabPro a prov:Entity ; 
+    rdfs:label "API Stability Protocol"@en ; 
+    :requiredAtStage :SG1 , :SG3 , :SG4 , :SG5 , :SG6 , :SG7 ;
+    prov:wasAttributedTo :APIAnal .
+
+:DP_StabPro a prov:Entity ; 
+    rdfs:label "DP Stability Protocol"@en ; 
+    :requiredAtStage :SG3 , :SG4 , :SG6 , :SG7 ;
+    prov:wasAttributedTo :DPAnal .
+
+:RefStd_COA a prov:Entity ; 
+    rdfs:label "Reference Standard COA"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :APIAnal .
+
+:MDR_Disso a prov:Entity ; 
+    rdfs:label "Method Development Report Dissolution"@en ; 
+    :requiredAtStage :SG1 ;
+    prov:wasAttributedTo :APIAnal, :DPAnal .
+
+:PhysChem_Char a prov:Entity ; 
+    rdfs:label "Physicochemical Characterization Report"@en ; 
+    :requiredAtStage :SG1 ;
+    prov:wasAttributedTo :APIDev, :APIAnal .
+
+:API_Spec a prov:Entity ; 
+    rdfs:label "API Specification"@en ; 
+    :requiredAtStage :SG3 , :SG4 , :SG5 , :SG6, :SG7, :SG9, :SG10;
+    prov:wasAttributedTo :APIAnal .
+
+:DP_Spec a prov:Entity ; 
+    rdfs:label "DP Specification"@en ; 
+    :requiredAtStage :SG3 , :SG4 , :SG5 , :SG6, :SG7, :SG9, :SG10;
+    prov:wasAttributedTo :DPAnal .
+
+:TM_API a prov:Entity ; 
+    rdfs:label "Test Methods for API"@en ; 
+    :requiredAtStage :SG1 , :SG3 , :SG4 , :SG5 , :SG6 , :SG7 , :SG10 ;
+    prov:wasAttributedTo :APIAnal .
+
+:TM_DP a prov:Entity ; 
+    rdfs:label "Test Methods for DP"@en ; 
+    :requiredAtStage :SG3 , :SG4 , :SG5 , :SG6 , :SG7 , :SG10 ;
+    prov:wasAttributedTo :DPAnal .
+
+:API_Stor a prov:Entity ; 
+    rdfs:label "API Storage Statement"@en ; 
+    :requiredAtStage :SG1 , :SG3 , :SG4 , :SG5 , :SG6 , :SG7 , :SG9 , :SG10 ;
+    prov:wasAttributedTo :APIAnal .
+
+:DP_Stor a prov:Entity ; 
+    rdfs:label "DP Storage Statement"@en ; 
+    :requiredAtStage :SG3 , :SG4 , :SG5 , :SG6 , :SG7 , :SG9 , :SG10 ;
+    prov:wasAttributedTo :DPAnal .
+
+:PRESMQRS_TA a prov:Entity ; 
+    rdfs:label "Pre‐Starting Material Quality Reaction Scheme for clinical Trial Applications (PRESMQRS_TA)"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :APIAnal .
+
+:Proc_Res a prov:Entity ; 
+    rdfs:label "Process Research Report"@en ; 
+    :requiredAtStage :SG3 , :SG4 ;
+    prov:wasAttributedTo :APIDev .
+
+:Tech_Tran a prov:Entity ; 
+    rdfs:label "Tech Transfer File"@en ; 
+    :requiredAtStage :SG3 , :SG9 ;
+    prov:wasAttributedTo :APIDev , :DPDev .
+
+:GMP_CR a prov:Entity ; 
+    rdfs:label "GMP Campaign Report"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :DPDev , :PQM .
+ 
+:Sel_GMP a prov:Entity ; 
+    rdfs:label "Selection of GMP-Early Development Starting Materials"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :DPDev , :PQM . 
+
+:EHSA_NCP a prov:Entity ; 
+    rdfs:label "Environmental Health & Safety Assessment of New Chemical Processes"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :DPDev , :PQM . 
+
+:PS_UPLC a prov:Entity ; 
+    rdfs:label "PS UPLC Report"@en ; 
+    :requiredAtStage :SG1 ;
+    prov:wasAttributedTo :APIAnal .
+
+:Des_Spac a prov:Entity ; 
+    rdfs:label "Design Space Analysis Report (Formula and Process)"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :APIDev , :DPDev .
+
+:Pac_Scrn a prov:Entity ; 
+    rdfs:label "Packaging Screening Report"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :CPD .
+
+:QRSTA a prov:Entity ; 
+    rdfs:label "Quality Reaction Scheme for clinical Trial Applications (QRSTA)"@en ; 
+    :requiredAtStage :SG3 ;
+    prov:wasAttributedTo :APIDev .
